@@ -34,10 +34,18 @@ def generate_random_value() -> Any:
 def generate_random_json(num_pairs: int) -> Dict[str, Any]:
     """Generate a random JSON object with specified number of key-value pairs."""
     result = {}
+    used_keys = set()
+    
     for _ in range(num_pairs):
+        # 生成唯一的键，避免重复
         key = generate_random_key()
+        while key in used_keys:
+            key = generate_random_key()
+        
+        used_keys.add(key)
         value = generate_random_value()
         result[key] = value
+    
     return result
 
 
