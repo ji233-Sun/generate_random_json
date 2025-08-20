@@ -31,8 +31,16 @@ def generate_random_value() -> Any:
         return None
 
 
-def generate_random_json(num_pairs: int) -> Dict[str, Any]:
-    """Generate a random JSON object with specified number of key-value pairs."""
+def generate_random_json(num_pairs: int, seed: int = None) -> Dict[str, Any]:
+    """Generate a random JSON object with specified number of key-value pairs.
+    
+    Args:
+        num_pairs: Number of key-value pairs to generate
+        seed: Optional random seed for reproducible results
+    """
+    if seed is not None:
+        random.seed(seed)
+    
     result = {}
     used_keys = set()
     
@@ -53,6 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description='Generate a random JSON file with specified number of key-value pairs')
     parser.add_argument('num_pairs', type=int, help='Number of key-value pairs to generate')
     parser.add_argument('-o', '--output', default='random.json', help='Output file name (default: random.json)')
+    parser.add_argument('-s', '--seed', type=int, help='Random seed for reproducible results')
     
     args = parser.parse_args()
     
@@ -61,13 +70,14 @@ def main():
         return
     
     # Generate random JSON
-    random_data = generate_random_json(args.num_pairs)
+    random_data = generate_random_json(args.num_pairs, args.seed)
     
     # Write to file in single line format
     with open(args.output, 'w') as f:
         json.dump(random_data, f, separators=(',', ':'))
     
-    print(f"Generated JSON with {args.num_pairs} key-value pairs in {args.output}")
+    seed_info = f" (seed: {args.seed})" if args.seed is not None else ""
+    print(f"Generated JSON with {args.num_pairs} key-value pairs in {args.output}{seed_info}")
 
 
 if __name__ == '__main__':
